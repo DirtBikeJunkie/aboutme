@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shariq Wahidi · Cloud Platform &amp; SRE Engineer</title>
+<meta name="description" content="Shariq Wahidi, Cloud Platform and SRE Engineer on Azure: infrastructure as code, deployment pipelines, alerting and ops tooling.">
+<meta property="og:title" content="Shariq Wahidi · Cloud Platform &amp; SRE Engineer">
+<meta property="og:description" content="Azure infrastructure as code, deployment pipelines, alerting and ops tooling. Skills, selected work and side projects.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://dirtbikejunkie.github.io/aboutme/">
+<link rel="canonical" href="https://dirtbikejunkie.github.io/aboutme/">
+<meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Self-hosted, same files as bjjstrength. Latin subset only. */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800.woff2) format('woff2')}
+
+/* Tokens shared with bjjstrength. Dark overrides are screen-only so print is always light. */
+:root{
+  box-sizing:border-box;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#1A1D21; --muted:#5B6570;
+  --line:#D5DBE1; --mat:#2E5E8C; --mat-soft:#DCE7F1;
+  /* Empty meter step: same blue, darkest step that still reads as "empty" (dataviz ordinal check, 2:1 vs card). */
+  --meter-track:#9AB3CB;
+  --radius:16px; --radius-sm:10px;
+  --hairline:transparent;
+  --shadow:0 1px 2px rgba(20,24,29,.04),0 6px 16px rgba(20,24,29,.06);
+  --glass:rgba(243,245,247,.86);
+  --nav-h:52px;
+  color-scheme:light;
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14181D; --surface:#1F262E; --ink:#E9EDF1; --muted:#9AA5B1;
+    --line:#2F3842; --mat:#6FA3D6; --mat-soft:#233445; --meter-track:#3D5A76;
+    --hairline:rgba(255,255,255,.07); --shadow:none;
+    --glass:rgba(20,24,29,.86);
+    color-scheme:dark;
+  }
+}
+@media screen{
+  :root[data-theme="dark"]{
+    --bg:#14181D; --surface:#1F262E; --ink:#E9EDF1; --muted:#9AA5B1;
+    --line:#2F3842; --mat:#6FA3D6; --mat-soft:#233445; --meter-track:#3D5A76;
+    --hairline:rgba(255,255,255,.07); --shadow:none;
+    --glass:rgba(20,24,29,.86);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--mat);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--mat);outline-offset:2px;border-radius:4px}
+.print-only,.print-inline{display:none}
+
+/* Sticky in-page nav. Scrolls sideways on narrow phones rather than wrapping. */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:760px;margin:0 auto;padding:0 12px;height:var(--nav-h);display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:999px;color:var(--muted);text-decoration:none;font:600 .92rem Barlow,sans-serif;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--mat-soft)}
+.nav .home{font:800 1.15rem "Barlow Condensed","Arial Narrow",sans-serif;color:var(--mat);letter-spacing:.02em;margin-right:auto}
+
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 40px}
+section{margin:0 0 48px;scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 12px)}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2.6rem,9vw,3.6rem);line-height:.95}
+h2{font-size:1.9rem;line-height:1;margin-bottom:6px}
+h3{font:600 1.08rem/1.3 Barlow,sans-serif;margin:0}
+.why{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow)}
+ul.plain,ol.plain{list-style:none;margin:0;padding:0}
+
+/* Hero */
+.hero{margin:8px 0 44px}
+.role{font:600 1.15rem/1.3 Barlow,sans-serif;color:var(--mat);margin:10px 0 14px}
+.lede{font-size:1.08rem;margin:0 0 20px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--mat);color:var(--surface);font:600 .98rem Barlow,sans-serif;text-decoration:none}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* At a glance: a KPI row of stat tiles (label above, value below), then a language list. */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 10px}
+.stat{padding:14px 16px 12px}
+.stat .label{display:block;color:var(--muted);font-size:.85rem;font-weight:500;line-height:1.25}
+.stat .value{display:block;font:600 2rem/1.15 Barlow,sans-serif;margin-top:4px}
+.asof{color:var(--muted);font-size:.85rem;margin:0 0 18px}
+.langs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.langs .label{color:var(--muted);font-size:.85rem;font-weight:600;margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.88rem;font-weight:500;background:var(--surface)}
+
+/* Skills: one card per level. The meter repeats the level in the text label beside it;
+   it is decoration for sighted readers and hidden from screen readers. */
+.level{padding:6px 18px 4px;margin:0 0 12px}
+.lvhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 0 10px}
+.lvhead h3{font:800 1.3rem/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
+.lvhead p{flex-basis:100%;margin:0;color:var(--muted);font-size:.9rem}
+.meter{display:inline-flex;gap:2px}
+.meter i{width:18px;height:8px;background:var(--meter-track);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.meter i:first-child{border-radius:4px 0 0 4px}
+.meter i:last-child{border-radius:0 4px 4px 0}
+.meter i.on{background:var(--mat)}
+.skills li{display:grid;grid-template-columns:15rem 1fr;gap:2px 20px;padding:11px 0;border-top:1px solid var(--line)}
+.skills b{font-weight:600}
+.skills small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35}
+.skills span{font-size:.95rem}
+
+/* Selected work: problem, what I did, result. */
+.work{padding:16px 18px;margin:0 0 12px}
+.work h3{margin-bottom:10px}
+.work dl{margin:0;display:grid;grid-template-columns:6.5rem 1fr;gap:6px 14px}
+.work dt{color:var(--muted);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding-top:.22em}
+.work dd{margin:0;font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{font-size:.8rem;font-weight:600;color:var(--mat);background:var(--mat-soft);border-radius:999px;padding:2px 10px}
+
+/* Side projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.proj{padding:16px 18px;display:flex;flex-direction:column}
+.proj p{margin:8px 0 0;font-size:.95rem}
+.proj .meta{color:var(--muted);font-size:.85rem;margin-top:auto;padding-top:12px}
+.proj .meta a{font-weight:600}
+
+/* How I work */
+.how li{padding:12px 0;border-top:1px solid var(--line)}
+.how li:first-child{border-top:0;padding-top:0}
+.how b{display:block;font-weight:600;margin-bottom:2px}
+
+/* Timeline */
+.timeline li{position:relative;display:grid;grid-template-columns:4rem 1fr;gap:12px;padding:0 0 16px}
+.timeline li::before{content:"";position:absolute;left:3.3rem;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--mat);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.timeline li:not(:last-child)::after{content:"";position:absolute;left:calc(3.3rem + 4px);top:1.3em;bottom:2px;width:1px;background:var(--line)}
+.timeline b{font:800 1.25rem/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
+.timeline span{padding-left:14px}
+
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+footer p{margin:0 0 4px}
+
+@media (max-width:420px){
+  /* Fit all six nav links on a 390px phone without sideways scrolling. */
+  .nav-in{padding:0 8px;gap:0}
+  .nav a{padding:0 7px}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .skills li{grid-template-columns:1fr}
+  .work dl{grid-template-columns:1fr;gap:0}
+  .work dt{padding-top:8px}
+  .work dt:first-child{padding-top:0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (forced-colors:active){
+  .meter i{background:Canvas;border:1px solid CanvasText}
+  .meter i.on{background:CanvasText}
+  .timeline li::before{background:CanvasText}
+}
+
+/* Print: a two-page résumé. Light tokens only (dark overrides are screen-only). */
+@page{margin:10mm 14mm}
+@media print{
+  body{background:#fff;font-size:9.4pt;line-height:1.35}
+  h3{font-size:10pt}
+  .nav,.noprint{display:none!important}
+  .print-only{display:block}
+  .print-inline{display:inline}
+  .wrap{max-width:none;padding:0}
+  a{color:inherit;text-decoration:none}
+  section{margin:0 0 10pt}
+  h1{font-size:26pt}
+  h2{font-size:15pt;margin-bottom:3pt;break-after:avoid}
+  .why{display:none}
+  .card{box-shadow:none;border:1px solid var(--line);border-radius:6pt;break-inside:avoid}
+  .hero{margin:0 0 12pt}
+  .role{margin:4pt 0 6pt}
+  .lede{font-size:10pt;margin:0 0 4pt;max-width:none}
+  .contact{color:var(--muted);margin:0}
+  .stats{gap:6pt;margin:6pt 0 4pt}
+  .stat{padding:5pt 8pt}
+  .stat .value{font-size:15pt;margin-top:0}
+  .stat .label{font-size:8.5pt}
+  .asof{margin:0 0 6pt;font-size:8.5pt}
+  .chip{padding:0 7pt;font-size:8.5pt}
+  .level{padding:0 10pt;margin:0 0 6pt}
+  .lvhead{padding:6pt 0 4pt}
+  .lvhead h3{font-size:12pt}
+  .lvhead p{font-size:8.5pt}
+  .skills li{grid-template-columns:13rem 1fr;padding:3pt 0}
+  .skills span{font-size:9.2pt}
+  .skills small{font-size:8.3pt}
+  /* Work cards two across; each label runs in before its text to save the label column. */
+  .works{display:grid;grid-template-columns:1fr 1fr;gap:6pt}
+  .work{padding:7pt 10pt;margin:0}
+  .work h3{font-size:10pt;margin-bottom:3pt}
+  .work dl{display:block}
+  .work dt{display:inline;font-size:7.2pt;padding:0;margin-right:3pt}
+  .work dd{display:inline;font-size:8.8pt}
+  .work dd::after{content:"";display:block;height:1pt}
+  #work h2{margin-bottom:6pt}
+  .tags{display:none}
+  .projects{grid-template-columns:repeat(3,1fr);gap:6pt}
+  .proj{padding:7pt 10pt}
+  .proj p{font-size:8.8pt;margin-top:3pt}
+  .proj .meta{font-size:8pt;padding-top:4pt}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10pt}
+  .how li,.how li:first-child{border:0;padding:0;font-size:9pt}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10pt}
+  .timeline li{display:block;padding:0;font-size:9pt}
+  .timeline li::before,.timeline li::after{display:none}
+  .timeline b{display:block;font-size:12pt}
+  .timeline span{padding:0}
+  footer{padding-top:6pt;font-size:8pt}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="nav-in">
+    <a class="home" href="#top" aria-label="Back to top">SW</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#how">How I work</a>
+    <a href="#timeline">Timeline</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero" id="top">
+    <h1>Shariq Wahidi</h1>
+    <p class="role">Cloud Platform &amp; SRE Engineer · Azure</p>
+    <p class="lede">I build and run Azure platforms: infrastructure as code, deployment pipelines, alerting, and the tools ops teams use every day. I write changes so a reviewer can trust them, and I use AI coding agents to ship faster without skipping review.</p>
+    <p class="noprint"><a class="btn" href="https://github.com/DirtBikeJunkie"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></p>
+    <p class="print-only contact">dirtbikejunkie.github.io/aboutme · github.com/DirtBikeJunkie</p>
+  </header>
+
+  <section id="glance" aria-labelledby="h-glance">
+    <h2 id="h-glance">At a glance</h2>
+    <ul class="stats plain">
+      <li class="stat card"><span class="label">Commits</span><span class="value">250+</span></li>
+      <li class="stat card"><span class="label">Merged pull requests</span><span class="value">83</span></li>
+      <li class="stat card"><span class="label">Repositories</span><span class="value">13</span></li>
+      <li class="stat card"><span class="label">Shipping code since</span><span class="value">2023</span></li>
+    </ul>
+    <p class="asof">As of December 2026, across personal and employer repositories.</p>
+    <div class="langs">
+      <span class="label">Main languages</span>
+      <ul class="plain chips">
+        <li class="chip">Bicep</li>
+        <li class="chip">PowerShell</li>
+        <li class="chip">Python</li>
+        <li class="chip">C#</li>
+        <li class="chip">Terraform (HCL)</li>
+        <li class="chip">TypeScript / JavaScript</li>
+        <li class="chip">Shell</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <p class="why">Three levels, each with the work that backs it up.</p>
+
+    <div class="level card">
+      <div class="lvhead">
+        <h3>Advanced</h3>
+        <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <p>I design it, run it in production, and review other people's work in it.</p>
+      </div>
+      <ul class="skills plain">
+        <li><b>Azure infrastructure as code<small>Bicep</small></b><span>A multi-environment landing zone: Container Apps, private networking, Key Vault access roles, and deploys that can roll back.</span></li>
+        <li><b>SRE and observability<small>Alerting, PagerDuty, Application Insights, Raygun</small></b><span>Alert tuning, on-call integration, and AI agents that triage incidents.</span></li>
+        <li><b>Web application firewall tuning</b><span>Cleared false positives with narrow exclusions while keeping SQL-injection protection on.</span></li>
+        <li><b>Technical writing</b><span>Pull requests that state the expected what-if result, the deploy order and what was not tested, and a handoff document for every project.</span></li>
+      </ul>
+    </div>
+
+    <div class="level card">
+      <div class="lvhead">
+        <h3>Proficient</h3>
+        <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+        <p>I ship it on my own, day to day.</p>
+      </div>
+      <ul class="skills plain">
+        <li><b>PowerShell and Azure Automation</b><span>Idempotent provisioning runbooks with least-privilege access and a dry-run mode.</span></li>
+        <li><b>CI/CD<small>GitHub Actions, OIDC, Octopus Deploy, Docker</small></b><span>Octopus config-as-code releases, and GitHub Actions that sign in to the cloud with OIDC instead of stored keys.</span></li>
+        <li><b>Python</b><span>An internal ops toolkit (25 merged pull requests), plus personal bots and scrapers with offline test suites.</span></li>
+        <li><b>Terraform</b><span>Infrastructure work since 2023, including an AWS pipeline: Docker on Lambda, deployed from GitHub Actions with OIDC.</span></li>
+      </ul>
+    </div>
+
+    <div class="level card">
+      <div class="lvhead">
+        <h3>Working</h3>
+        <span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+        <p>I use it effectively and know where my knowledge ends.</p>
+      </div>
+      <ul class="skills plain">
+        <li><b>C# and .NET</b><span>Application changes made alongside infrastructure work.</span></li>
+        <li><b>Front end<small>HTML, CSS, JavaScript, PWAs</small></b><span>A Chrome extension, an offline-first PWA, and this page, all hand-written.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="h-work">
+    <h2 id="h-work">Selected work</h2>
+    <p class="why">From my current role at a B2B SaaS company. Described without naming the company, its customers or its systems.</p>
+    <div class="works">
+
+    <article class="work card">
+      <h3>Azure landing zone for a multi-tenant B2B SaaS</h3>
+      <dl>
+        <dt>Problem</dt><dd>The platform needed one secure, repeatable home in Azure across every environment.</dd>
+        <dt>What I did</dt><dd>Designed and built it in Bicep: Container Apps in five environments, private networking, Key Vault access through role assignments, and infrastructure deploys that can be rolled back.</dd>
+        <dt>Result</dt><dd>Every environment comes from the same code, and each infrastructure change ships with a what-if preview and a way back.</dd>
+      </dl>
+      <ul class="tags"><li>Bicep</li><li>Container Apps</li><li>Private networking</li><li>Key Vault</li></ul>
+    </article>
+
+    <article class="work card">
+      <h3>Firewall false positives, fixed without losing protection</h3>
+      <dl>
+        <dt>Problem</dt><dd>The web application firewall was blocking legitimate requests.</dd>
+        <dt>What I did</dt><dd>Traced each false positive to the rule behind it and added narrow exclusions instead of switching rules off. Built a weekly report of blocked traffic for ops leadership.</dd>
+        <dt>Result</dt><dd>Legitimate requests get through, SQL-injection protection stays on, and leadership sees what the firewall blocked each week.</dd>
+      </dl>
+      <ul class="tags"><li>WAF</li><li>Security</li><li>Reporting</li></ul>
+    </article>
+
+    <article class="work card">
+      <h3>AI SRE agents for incident and firewall triage</h3>
+      <dl>
+        <dt>Problem</dt><dd>First-pass triage of PagerDuty incidents and firewall blocks took on-call time.</dd>
+        <dt>What I did</dt><dd>Built AI agents that triage incidents and firewall blocks, running in both production and non-production.</dd>
+        <dt>Result</dt><dd>On-call engineers start from a first-pass triage instead of a raw alert.</dd>
+      </dl>
+      <ul class="tags"><li>AI agents</li><li>PagerDuty</li><li>SRE</li></ul>
+    </article>
+
+    <article class="work card">
+      <h3>Self-service tenant provisioning</h3>
+      <dl>
+        <dt>Problem</dt><dd>Setting up a new customer tenant was manual work for the ops team.</dd>
+        <dt>What I did</dt><dd>Wrote idempotent Azure Automation runbooks in PowerShell, with least-privilege access and a dry-run mode, released through Octopus Deploy config-as-code.</dd>
+        <dt>Result</dt><dd>Provisioning is safe to re-run, can be previewed before it changes anything, and ships like any other code.</dd>
+      </dl>
+      <ul class="tags"><li>PowerShell</li><li>Azure Automation</li><li>Octopus Deploy</li></ul>
+    </article>
+
+    <article class="work card">
+      <h3>Quieter alerts, lighter database load</h3>
+      <dl>
+        <dt>Problem</dt><dd>A background job scheduler was raising noisy alerts and putting avoidable load on the database.</dd>
+        <dt>What I did</dt><dd>Tuned the scheduler and the alerts built on top of it.</dd>
+        <dt>Result</dt><dd>Fewer alerts that need no action, and less load on the database.</dd>
+      </dl>
+      <ul class="tags"><li>Alerting</li><li>Performance</li></ul>
+    </article>
+
+    <article class="work card">
+      <h3>Internal Python toolkit for ops and the SDLC</h3>
+      <dl>
+        <dt>Problem</dt><dd>Release management, reporting and access reviews were repetitive manual work.</dd>
+        <dt>What I did</dt><dd>Built and maintain a Python toolkit that automates them, over 25 merged pull requests.</dd>
+        <dt>Result</dt><dd>Those jobs run from one shared, reviewed codebase.</dd>
+      </dl>
+      <ul class="tags"><li>Python</li><li>Release management</li><li>Access reviews</li></ul>
+    </article>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Side projects</h2>
+    <p class="why">Built on my own time.</p>
+    <div class="projects">
+      <article class="proj card">
+        <h3>BJJ training app</h3>
+        <p>An offline-first web app for logging classes and drilling technique, with spaced-repetition flashcards generated from my own game-plan flowcharts. No framework, no build step.</p>
+        <p class="meta"><a href="https://dirtbikejunkie.github.io/bjjstrength/"><span class="noprint">Open the app</span><span class="print-inline">dirtbikejunkie.github.io/bjjstrength</span></a><span class="noprint"> · PWA on GitHub Pages</span></p>
+      </article>
+      <article class="proj card">
+        <h3>Discord bots</h3>
+        <p>Four bots: air-quality and climate maps, a football digest, a tech-opportunities digest and news headlines. They run on GitHub Actions schedules; three use only the Python standard library.</p>
+        <p class="meta">Python · GitHub Actions · private repo</p>
+      </article>
+      <article class="proj card">
+        <h3>Deal alerts</h3>
+        <p>Scrapers for game and PC hardware deals that post to Discord on a schedule. The test suite runs fully offline: every network call is stubbed.</p>
+        <p class="meta">Python · pytest · private repo</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="h-how">
+    <h2 id="h-how">How I work</h2>
+    <ul class="how plain">
+      <li><b>Pull requests a reviewer can trust.</b>Each one says what the what-if preview should show, the order to deploy in, and what I did not test.</li>
+      <li><b>Every change gets human review.</b>Including the ones an AI agent drafted.</li>
+      <li><b>AI as a tool, and as something I build.</b>I work with AI coding agents (Claude Code, Cline), and I build AI agents that do first-pass triage for ops teams.</li>
+    </ul>
+  </section>
+
+  <section id="timeline" aria-labelledby="h-timeline">
+    <h2 id="h-timeline">Timeline</h2>
+    <ol class="timeline plain">
+      <li><b>2023</b><span>Terraform and Octopus Deploy, plus application work.</span></li>
+      <li><b>2024</b><span>Built a Chrome extension.</span></li>
+      <li><b>2025</b><span>Alerting and on-call, and moving services to containers.</span></li>
+      <li><b>2026</b><span>An Azure landing zone, AI SRE agents, and internal ops tooling.</span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Figures from GitHub, December 2026.</p>
+    <p class="noprint">Hand-written HTML and CSS, no build step. <a href="https://github.com/DirtBikeJunkie">github.com/DirtBikeJunkie</a></p>
+  </footer>
+</main>
+</body>
+</html>

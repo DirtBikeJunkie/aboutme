@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- "SW" monogram in the site accent (the bjjstrength mat blue). Drawn as strokes, not
+       a text element, so it renders the same everywhere without depending on installed fonts.
+       No double hyphens in this comment: they are illegal in XML and break the whole icon. -->
+  <rect width="512" height="512" rx="112" fill="#2E5E8C"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" transform="translate(4,10)">
+    <path d="M222 186 C210 160 188 152 164 152 C132 152 112 170 112 196 C112 224 136 236 164 244 C196 252 220 264 220 294 C220 322 198 340 166 340 C138 340 116 330 106 306"/>
+    <path d="M254 156 L286 340 L326 226 L366 340 L398 156"/>
+  </g>
+</svg>
