@@ -4,15 +4,15 @@
 
 A one-page portfolio site (`index.html`) for Shariq Wahidi, Cloud Platform & SRE Engineer on Azure. It is written for **hiring managers**: strengths, skill levels with evidence, selected work, and side projects. Printing it gives a two-page résumé.
 
-It is built like `bjjstrength` (same owner, sibling folder): one hand-written HTML file, no framework, no build step, served by GitHub Pages at `https://dirtbikejunkie.github.io/aboutme/`.
+It is built the way `bjjstrength` is (same owner, sibling folder): one hand-written HTML file, no framework, no build step, served by GitHub Pages at `https://dirtbikejunkie.github.io/aboutme/`. It is styled as a retro 8-bit screen: pixel fonts, a dark navy palette with arcade accents, notched pixel boxes and faint scanlines.
 
 The content comes from a review of every commit and pull request GitHub could find for the account, personal and employer repositories alike (see "Refreshing the numbers").
 
 ## Files
 
-- `index.html`: the entire site (HTML and inline CSS, no JavaScript), about 420 lines.
-- `fonts/`: self-hosted Barlow / Barlow Condensed woff2 (latin subset), copied unchanged from `bjjstrength/fonts/`.
-- `icons/icon.svg`: the favicon, an "SW" monogram in the accent blue, drawn as strokes so it doesn't depend on installed fonts.
+- `index.html`: the entire site (HTML and inline CSS, no JavaScript), about 440 lines.
+- `fonts/`: self-hosted pixel fonts, latin subset from Google Fonts: `press-start-2p-400.woff2` and `vt323-400.woff2`, plus their licences (`OFL-PressStart2P.txt`, `OFL-VT323.txt`). The OFL requires the licence to travel with the font files, so keep them together.
+- `icons/icon.svg`: the favicon, a 16×16 pixel-art "SW" monogram.
 - `.banlist` (**local only, git-ignored, never commit it**): the patterns that must never appear in the published files. See "Content rules".
 - `HANDOFF.md`: this file.
 
@@ -21,24 +21,30 @@ The content comes from a review of every commit and pull request GitHub could fi
 In page order. The sticky top nav links to Skills, Work, Projects, How I work and Timeline; "SW" goes back to the top.
 
 1. **Hero**: name, title, a two-sentence summary, and a GitHub button. In print the button is replaced by a plain-text line with the site and GitHub addresses.
-2. **At a glance**: four stat tiles (commits, merged pull requests, repositories, first year), an "As of" line, and the main languages as plain chips. The numbers are the ones a hiring manager can check on GitHub.
+2. **At a glance**: four score-style stat tiles (commits, merged pull requests, repositories, first year), an "As of December 2026, from GitHub" line, and the main languages as chips. The numbers are the ones a hiring manager can check on GitHub.
 3. **Skills**: three cards, one per level (Advanced, Proficient, Working). Each card says what the level means in one line, then lists skills with one line of evidence each. The evidence is what makes the level believable; don't add a skill without it.
 4. **Selected work**: six cards from the current job, each Problem → What I did → Result, with small tags. All described generically (see "Content rules").
 5. **Side projects**: the BJJ training app (linked, it's public) and two private repos (Discord bots, deal alerts) that are described but not linked.
 6. **How I work**: reviewable pull requests, human review on every change, and AI coding agents presented as a strength (both using them and building them).
 7. **Timeline**: one line per year, 2023 to 2026.
-8. **Footer**: "Figures from GitHub, December 2026." Update the month whenever the numbers are refreshed.
+8. **Footer**: "Figures from GitHub, December 2026." Update the month whenever the numbers are refreshed. Hidden in print, where the "As of" line carries the date and source.
 
 ## Architecture notes
 
-- **Tokens shared with bjjstrength**: `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--mat` (accent blue), `--mat-soft`, `--radius`, `--shadow`, plus `--glass` for the nav. Keep the two sites visually related; if bjjstrength's palette changes, consider changing this one too.
-- **Theming**: light by default; dark overrides apply under `prefers-color-scheme: dark`, or when `data-theme="dark"` is set on `<html>` (`data-theme="light"` forces light). Both dark blocks are wrapped in `@media screen`, so **print is always light** whatever the device theme. No theme toggle is shipped.
-- **Skill meter**: three 18×8px segments with a 2px gap. Filled segments use `--mat`; empty ones use `--meter-track`, a lighter step of the same blue. The colors were checked with the `dataviz` skill's validator (`--ordinal`): the empty step clears 2:1 against the card in both modes. The level is always printed as a word next to the meter, so the meter is `aria-hidden` and never the only signal. Under `forced-colors` the segments switch to system colors.
-- **Layout**: one column, 760px max. Below 640px the stat tiles go 2×2 and the skill/work label columns stack. Below 420px the nav links tighten so all six fit on a 390px phone without sideways scrolling.
-- **Print stylesheet** (`@media print`, `@page` margins 10mm × 14mm): hides the nav, the section intro lines and the tags; shrinks type to about 9.4pt; puts the work cards two across with run-in labels, and How I work / Timeline in columns. Cards never split across pages. Checked with a pagination simulation in headless WebKit: 2 pages on both US Letter (about 35px to spare) and A4 (about 50px to spare). **If you add content, re-check print**: an extra line can push it to three pages.
+- **Look: retro 8-bit**, by the owner's request (December 2026). It replaced a first version that reused bjjstrength's tokens and Barlow fonts. Keep the content's tone professional; the retro part is the styling only.
+- **Fonts** (both SIL OFL 1.1, licences in `fonts/`):
+  - **Press Start 2P** for the name, section headings, level names, stat values, years, the nav "SW" and the button. It is drawn on an 8-unit grid, so **keep its sizes at multiples of 8px** (8, 16, 24, 32, 40) or its pixels blur. Text shadows on it are one font pixel (size ÷ 8).
+  - **VT323** for everything you read (body 22px, 21px on phones). It has no bold, so `<b>` is styled by color, not weight (`font-synthesis:none`). Ligatures are off because its "fi"/"fl" ligatures look broken.
+- **Palette** (one dark "screen" theme, no light variant on screen): `--bg` navy, `--surface` panel navy, `--ink` cream, `--muted` lavender-grey, `--edge` pixel-border blue, `--drop` hard shadow. Accents each have one job: `--gold` headings and numbers, `--cyan` links and tags, `--pink` markers, labels and the cursor, `--green` filled meter blocks. All text colors pass WCAG AA on both backgrounds (lowest: pink labels at 5.7:1). `--edge` is decorative framing (about 2:1) and is never the only cue for anything.
+- **Pixel boxes** (`.card`): a 4px border with notched corners, made of four offset box-shadows, plus a hard drop shadow. Shadows take no layout space, so cards carry a 4px margin and grids use wide gaps. The GitHub button uses the same trick and presses down 6px on `:active`.
+- **CRT scanlines**: a fixed, faint `repeating-linear-gradient` overlay on `body::after` with `pointer-events:none`. It is removed under `prefers-contrast: more` and in print.
+- **Skill meter**: an HP bar of three blocks preceded by "LV". Filled blocks are solid green; empty blocks are hollow (muted outline), so filled vs empty reads by shape as well as color. The level is also spelled out next to it, so the meter is `aria-hidden`. Under `forced-colors` it switches to system colors.
+- **Layout**: one column, 780px max. Name: 40px, 32px below 760px, 24px below 520px, so it never overflows. Below 640px the stat tiles go 2×2 and the skill/work label columns stack. Below 520px the "SW" home link is hidden and the nav tightens so all five section links fit from 360px up (at 320px it scrolls a little).
+- **Print stylesheet** (`@media print`, `@page` margins 10mm × 14mm): black on white, pixel fonts kept, shadows and scanlines dropped, cards get plain 1.5pt borders. Hides the nav, section intro lines, tags and footer. Body text about 11.5pt; work cards two across with run-in labels; How I work and Timeline in columns. Cards never split across pages. Checked with a pagination simulation in headless WebKit: 2 pages on US Letter (about 29px to spare) and A4 (about 80px to spare). **If you add content, re-check print**: an extra line can push it to three pages.
+- **Favicon**: `icons/icon.svg` is 16×16 pixel art (gold "SW", pink drop shadow, navy notched square with a 1px border ring so it shows on dark tabs), drawn with `shape-rendering="crispEdges"`. It was generated from a 5×7 bitmap per letter; edit the bitmap idea, not individual paths. Never put a double hyphen inside an SVG comment: it is invalid XML and breaks the whole icon.
 - **No manifest, no service worker**, unlike bjjstrength. Nobody installs a portfolio or reads it offline, and leaving them out means there's no cache constant to bump on every deploy.
-- **Safe areas**: `viewport-fit=cover` with `env(safe-area-inset-*)` padding, same as bjjstrength. The nav sticks below the top inset.
-- **Motion**: the only motion is smooth anchor scrolling, enabled only under `prefers-reduced-motion: no-preference`.
+- **Safe areas**: `viewport-fit=cover` with `env(safe-area-inset-*)` padding. The nav sticks below the top inset.
+- **Motion**: smooth anchor scrolling and the blinking cursor after the job title, both only under `prefers-reduced-motion: no-preference`.
 
 ## Content rules (the most important section)
 
@@ -90,7 +96,7 @@ gh api repos/<owner>/<repo>/languages
 - Round down in the stat tiles ("250+", not "251") so the page stays true as the numbers drift.
 - Update the "As of" line, the footer month, and the timeline if a new year has started.
 
-Figures as of December 2026: 251 commits (2023: 23, 2024: 6, 2025: 4, 2026: 218), 13 repositories, 88 PRs of which 83 merged, first commit 2023.
+Figures as of December 2026: 251 commits (2023: 23, 2024: 6, 2025: 4, 2026: 218), 13 repositories, 88 PRs of which 83 merged, first commit 2023. The 13 counts repositories with indexed commits; adding repositories that only have PRs gives 14. The page uses the conservative 13.
 
 ## Deploy
 
@@ -107,19 +113,20 @@ GitHub Pages serves `main` from the repository root.
 python3 -m http.server 8000   # from this folder, then open http://localhost:8000/
 ```
 
-The owner reviews on their phone, so screenshots are taken with headless WebKit (Playwright, the same setup bjjstrength used), at 390px and 1280px, light and dark, plus print media. When the layout changes, check the page for horizontal overflow, console errors and font 404s, and re-run the print pagination check.
+The owner reviews on their phone, so screenshots are taken with headless WebKit (Playwright, the same setup bjjstrength used), at 390px and 1280px, plus print media. Serve over HTTP, not `file://`: WebKit won't load the web fonts from `file://`, and every measurement then comes out wrong. When the layout changes, check the page for horizontal overflow, console errors and font 404s, and re-run the print pagination check.
 
 ## Constraints and preferences
 
 - Zero build, a single HTML file, no JavaScript unless there's a real need (a few lines at most).
 - Audience is hiring managers: skimmable, evidence over adjectives, no gaps section.
 - The AI-assisted workflow is a strength to present, with human review on every change.
-- Keep it visually related to bjjstrength (tokens, fonts, accent blue).
+- The look is retro 8-bit (owner's choice). Keep new elements consistent with it: pixel fonts at 8px multiples, square corners, notched pixel boxes, hard shadows, the existing accent roles.
 - Public repo: everything committed is published. The content rules apply to commit messages too.
 
 ## History
 
 - December 2026: created from an assessment of the account's GitHub activity (commits, PRs and languages across 13 repositories, 2023 to 2026). The design was carried over from bjjstrength, with a top nav instead of a bottom tab bar and a print stylesheet so it doubles as a résumé.
+- December 2026, same day: restyled as a retro 8-bit site at the owner's request (Press Start 2P + VT323, dark navy palette, pixel boxes, HP-bar meters, scanlines, pixel-art favicon). Content unchanged except the "As of" line, which now also says the figures are from GitHub.
 
 ## Suggested next steps
 
