@@ -34,6 +34,9 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
+/* No ligatures anywhere: VT323's fi/fl ligatures look broken. !important because every `font:` shorthand
+   below would otherwise reset font-variant-ligatures to normal on that element. */
+*{font-variant-ligatures:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 22px/1.2 var(--vt);font-synthesis:none;font-variant-ligatures:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -108,10 +111,19 @@ ul.plain,ol.plain{list-style:none;margin:0;padding:0}
 .skills small{display:block;color:var(--muted);font-size:19px;line-height:1.1;margin-top:2px}
 .skills span{color:var(--ink)}
 
-/* Selected work: problem, what I did, result. */
+/* Selected work: three case studies (outcome headline, context, approach, result, role), then a compact
+   "Also in 2026" list. */
 .works{display:grid;gap:26px}
 .work{padding:18px 20px}
 .work h3{margin-bottom:12px}
+.case h3{margin-bottom:6px}
+.case .headline{font-size:25px;line-height:1.15;color:var(--gold);margin:0 0 14px}
+.case-role{margin:14px 0 0;color:var(--ink)}
+.case-role b{color:var(--pink);text-transform:uppercase;font-size:19px;margin-right:10px}
+.also{padding:6px 20px 8px}
+.also h3{font:400 16px/1.2 var(--px);text-transform:uppercase;padding:16px 0 10px;margin:0}
+.also li{padding:10px 0;border-top:2px dashed var(--edge)}
+.also li b{color:var(--gold)}
 .work dl{margin:0;display:grid;grid-template-columns:7.5rem 1fr;gap:8px 14px}
 .work dt{color:var(--pink);text-transform:uppercase;font-size:19px;padding-top:.1em}
 .work dd{margin:0}
@@ -130,13 +142,17 @@ ul.plain,ol.plain{list-style:none;margin:0;padding:0}
 .how li::before{content:"";position:absolute;left:0;top:.3em;border:7px solid transparent;border-left:10px solid var(--pink);border-right:0}
 .how b{display:block;color:var(--gold);font-size:24px}
 
-/* Timeline: square markers on a dotted pixel track. */
-.timeline li{position:relative;display:grid;grid-template-columns:6.4rem 1fr;gap:14px;padding:0 0 22px}
-.timeline li::before{content:"";position:absolute;left:5rem;top:.2em;width:12px;height:12px;background:var(--pink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.timeline li:not(:last-child)::after{content:"";position:absolute;left:calc(5rem + 4px);top:calc(.2em + 16px);bottom:4px;width:4px;background:repeating-linear-gradient(to bottom,var(--edge) 0 4px,transparent 4px 8px)}
+/* Timeline: square markers on a dotted pixel track. Rules use ">" so the nested 2026 quarter list
+   doesn't pick up the year markers. */
+.timeline>li{position:relative;display:grid;grid-template-columns:6.4rem 1fr;gap:14px;padding:0 0 22px}
+.timeline>li::before{content:"";position:absolute;left:5rem;top:.2em;width:12px;height:12px;background:var(--pink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.timeline>li:not(:last-child)::after{content:"";position:absolute;left:calc(5rem + 4px);top:calc(.2em + 16px);bottom:4px;width:4px;background:repeating-linear-gradient(to bottom,var(--edge) 0 4px,transparent 4px 8px)}
 /* The year is four 16px pixel glyphs (64px); the marker sits at 5rem (80px), clear of it. */
-.timeline b{font:400 16px/1.4 var(--px);color:var(--gold)}
-.timeline span{padding-left:22px}
+.timeline>li>b{font:400 16px/1.4 var(--px);color:var(--gold)}
+.timeline .tl{padding-left:22px}
+.quarters li{display:grid;grid-template-columns:2.6rem 1fr;gap:6px;padding:0 0 12px}
+.quarters li:last-child{padding-bottom:0}
+.quarters i{font-style:normal;color:var(--pink)}
 
 footer{border-top:4px dashed var(--edge);padding-top:18px;color:var(--muted);font-size:20px}
 footer p{margin:0 0 4px}
@@ -150,6 +166,8 @@ footer p{margin:0 0 4px}
   .work dl{grid-template-columns:1fr;gap:0}
   .work dt{padding-top:8px}
   .work dt:first-child{padding-top:0}
+  /* 2026 quarters drop below the year and use the full width. */
+  .timeline>li.has-quarters .tl{grid-column:1/-1;padding-left:0}
   .level,.work,.proj{padding-left:16px;padding-right:16px}
 }
 @media (max-width:520px){
@@ -169,7 +187,7 @@ footer p{margin:0 0 4px}
 @media (forced-colors:active){
   .meter i{border-color:CanvasText}
   .meter i.on{background:CanvasText}
-  .timeline li::before,h2::before{background:CanvasText}
+  .timeline>li::before,h2::before{background:CanvasText}
 }
 
 /* Print: a two-page résumé, black on white. The pixel fonts stay; colors and shadows go. */
@@ -200,17 +218,32 @@ footer p{margin:0 0 4px}
   .asof{margin:0 0 4pt;font-size:11pt}
   .chips{gap:4pt}
   .chip{border-width:1pt;padding:0 5pt;font-size:11.5pt;line-height:1.3}
-  .level{padding:0 9pt;margin:0 0 6pt}
-  .lvhead{padding:4pt 0 3pt;gap:2pt 10pt}
+  /* Skills in print: the three levels side by side, names only. The case studies carry the evidence. */
+  #skills{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5pt;align-items:start}
+  #skills h2{grid-column:1/-1}
+  .level{padding:0 7pt 3pt;margin:0}
+  .lvhead{padding:4pt 0 2pt;gap:2pt 8pt}
   .lvhead h3{font-size:9pt}
   .lvhead p{font-size:10pt}
   .meter b{font-size:6pt}
-  .meter i{width:13pt;height:7pt;border-width:1.5pt}
-  .skills li{grid-template-columns:11rem 1fr;gap:1pt 12pt;padding:2pt 0;border-top-width:1pt}
-  .skills small{font-size:9.5pt}
-  .works{grid-template-columns:1fr 1fr;gap:5pt}
+  .meter i{width:11pt;height:7pt;border-width:1.5pt}
+  .skills li{display:block;padding:1.5pt 0;border-top-width:1pt;font-size:11pt}
+  .skills li span{display:none}
+  .skills small{display:inline;font-size:9.5pt;margin:0}
+  .skills small::before{content:" ("}
+  .skills small::after{content:")"}
+  #how{display:none}
+  .works{grid-template-columns:1fr;gap:5pt}
   .work{padding:4pt 7pt}
   .work h3{font-size:12.5pt;margin-bottom:2pt}
+  .case h3{margin-bottom:1pt}
+  .case .headline{font-size:11.5pt;margin:0 0 2pt}
+  .case-role{margin:2pt 0 0;font-size:10.5pt}
+  .case-role b{font-size:9.5pt;margin-right:4pt}
+  .also{padding:2pt 7pt 3pt}
+  .also h3{font-size:8pt;padding:3pt 0 2pt}
+  .also ul{columns:2;column-gap:12pt}
+  .also li{break-inside:avoid;padding:2pt 0;border-top-width:1pt;font-size:10.5pt}
   .work dl{display:block}
   .work dt{display:inline;font-size:9.5pt;padding:0;margin-right:3pt}
   .work dd{display:inline;font-size:11pt}
@@ -224,11 +257,12 @@ footer p{margin:0 0 4px}
   .how li{padding:0;font-size:11pt}
   .how li::before{display:none}
   .how b{font-size:11.5pt}
-  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10pt}
-  .timeline li{display:block;padding:0;font-size:11pt}
-  .timeline li::before,.timeline li::after{display:none}
-  .timeline b{display:block;font-size:9pt}
-  .timeline span{padding:0}
+  .timeline>li{grid-template-columns:3.6rem 1fr;gap:6pt;padding:0 0 2pt;font-size:11pt}
+  .timeline>li::before,.timeline>li::after{display:none}
+  .timeline>li>b{font-size:9pt}
+  .timeline .tl{padding:0}
+  .quarters{display:grid;grid-template-columns:1fr 1fr;gap:2pt 10pt}
+  .quarters li{grid-template-columns:1.6rem 1fr;gap:3pt;padding:0}
   footer{border-top-width:1pt;padding-top:4pt;font-size:10.5pt}
 }
 </style>
@@ -288,10 +322,10 @@ footer p{margin:0 0 4px}
         <p>I design it, run it in production, and review other people's work in it.</p>
       </div>
       <ul class="skills plain">
-        <li><b>Azure infrastructure as code<small>Bicep</small></b><span>A multi-environment landing zone: Container Apps, private networking, Key Vault access roles, and deploys that can roll back.</span></li>
-        <li><b>SRE and observability<small>Alerting, PagerDuty, Application Insights, Raygun</small></b><span>Alert tuning, on-call integration, and AI agents that triage incidents.</span></li>
-        <li><b>Web application firewall tuning</b><span>Cleared false positives with narrow exclusions while keeping SQL-injection protection on.</span></li>
-        <li><b>Technical writing</b><span>Pull requests that state the expected what-if result, the deploy order and what was not tested, and a handoff document for every project.</span></li>
+        <li><b>Azure infrastructure as code<small>Bicep</small></b><span>Landing-zone workloads: a private network for developer cloud PCs, a Container Apps platform across five environments, and AI-agent configuration kept as code.</span></li>
+        <li><b>SRE and observability<small>Alerting, PagerDuty, Application Insights, Raygun, KQL</small></b><span>Alert thresholds set from P95 data, governed AI incident triage, and tested log queries for responders.</span></li>
+        <li><b>Web application firewall tuning</b><span>Log-backed exclusions scoped to one field and one rule, and a weekly block report for ops leadership.</span></li>
+        <li><b>Technical writing</b><span>Pull requests that state the expected result, the deploy order and what was not tested, plus runbooks, cutover guides and handoff documents.</span></li>
       </ul>
     </div>
 
@@ -302,10 +336,10 @@ footer p{margin:0 0 4px}
         <p>I ship it on my own, day to day.</p>
       </div>
       <ul class="skills plain">
-        <li><b>PowerShell and Azure Automation</b><span>Idempotent provisioning runbooks with least-privilege access and a dry-run mode.</span></li>
-        <li><b>CI/CD<small>GitHub Actions, OIDC, Octopus Deploy, Docker</small></b><span>Octopus config-as-code releases, and GitHub Actions that sign in to the cloud with OIDC instead of stored keys.</span></li>
-        <li><b>Python</b><span>An internal ops toolkit (25 merged pull requests), plus personal bots and scrapers with offline test suites.</span></li>
-        <li><b>Terraform</b><span>Infrastructure work since 2023, including an AWS pipeline: Docker on Lambda, deployed from GitHub Actions with OIDC.</span></li>
+        <li><b>PowerShell and Azure Automation</b><span>Idempotent provisioning runbooks with least-privilege identities, dry runs and reversible offboarding.</span></li>
+        <li><b>CI/CD<small>GitHub Actions, OIDC, Octopus Deploy, Docker</small></b><span>Octopus config-as-code runbooks and releases, and GitHub Actions that sign in to AWS and Azure with OIDC instead of stored keys.</span></li>
+        <li><b>Python</b><span>Scheduled reports for cloud cost, firewall blocks and app-store reviews, each with tests, plus personal bots and scrapers with offline test suites.</span></li>
+        <li><b>Terraform</b><span>A container pipeline for AWS Lambda (ECR, IAM, CloudWatch) and an Azure App Service pipeline with separate plan and apply steps.</span></li>
       </ul>
     </div>
 
@@ -316,7 +350,7 @@ footer p{margin:0 0 4px}
         <p>I use it effectively and know where my knowledge ends.</p>
       </div>
       <ul class="skills plain">
-        <li><b>C# and .NET</b><span>Application changes made alongside infrastructure work.</span></li>
+        <li><b>C# and .NET</b><span>Application-side fixes alongside infrastructure work, such as a job scheduler that was overloading the database, and a C# evidence collector for access reviews.</span></li>
         <li><b>Front end<small>HTML, CSS, JavaScript, PWAs</small></b><span>A Chrome extension, an offline-first PWA, and this page, all hand-written.</span></li>
       </ul>
     </div>
@@ -324,89 +358,87 @@ footer p{margin:0 0 4px}
 
   <section id="work" aria-labelledby="h-work">
     <h2 id="h-work">Selected work</h2>
-    <p class="why">From my current role at a B2B SaaS company. Described without naming the company, its customers or its systems.</p>
+    <p class="why">2026, in my current role at a B2B SaaS company. Described without naming the company, its customers or its systems.</p>
+
     <div class="works">
+      <article class="work case card">
+        <h3>Governed AI incident triage</h3>
+        <p class="headline">First real incident triaged in 53 seconds, and a human is always paged at five minutes.</p>
+        <dl>
+          <dt>Context</dt><dd>An AI SRE agent had been connected to on-call with no rules for how to behave, and a pilot on a sister product had found its fully autonomous mode unsafe.</dd>
+          <dt>Approach</dt><dd>Redesigned it as "agent first, human always": the agent never acknowledges an incident, posts one redacted triage note, and an escalation policy pages a person at five minutes whatever the agent does. Gave it its own least-privilege identity and read-only tools, moved its whole setup into Bicep with secrets from Key Vault, and rolled it out in stages with snapshots, rollback scripts and about 400 test assertions.</dd>
+          <dt>Result</dt><dd>Live in production since November 2026, then extended to non-production and to firewall-block triage, with a tested library of log queries for responders.</dd>
+        </dl>
+        <p class="case-role"><b>Role</b>Designed and led the rollout</p>
+        <ul class="tags"><li>Azure SRE Agent</li><li>Bicep</li><li>PowerShell</li><li>PagerDuty</li><li>KQL</li><li>Key Vault</li></ul>
+      </article>
 
-    <article class="work card">
-      <h3>Azure landing zone for a multi-tenant B2B SaaS</h3>
-      <dl>
-        <dt>Problem</dt><dd>The platform needed one secure, repeatable home in Azure across every environment.</dd>
-        <dt>What I did</dt><dd>Designed and built it in Bicep: Container Apps in five environments, private networking, Key Vault access through role assignments, and infrastructure deploys that can be rolled back.</dd>
-        <dt>Result</dt><dd>Every environment comes from the same code, and each infrastructure change ships with a what-if preview and a way back.</dd>
-      </dl>
-      <ul class="tags"><li>Bicep</li><li>Container Apps</li><li>Private networking</li><li>Key Vault</li></ul>
-    </article>
+      <article class="work case card">
+        <h3>Firewall false positives, fixed without switching rules off</h3>
+        <p class="headline">Customers and a partner integration unblocked, with every other field still inspected.</p>
+        <dl>
+          <dt>Context</dt><dd>The managed web application firewall was blocking ordinary customer text (about 290 saves across more than ten customers) and a partner integration (about 5,900 webhook deliveries in 30 days). Patching one rule at a time wasn't keeping up, and the platform caps how many exclusions a policy can hold.</dd>
+          <dt>Approach</dt><dd>Mined the firewall logs and added exclusions scoped to one field and one rule. Built a safe list for free-text fields so everything else is still inspected, documented the controls that still protect the partner webhook, and added an alert on real-user blocks that the AI triage picks up.</dd>
+          <dt>Result</dt><dd>Fixes deployed to production, plus a weekly, counts-only block report for ops leadership with no customer data in it.</dd>
+        </dl>
+        <p class="case-role"><b>Role</b>Led it, from log analysis to the leadership report</p>
+        <ul class="tags"><li>Azure Front Door WAF</li><li>Bicep</li><li>KQL</li><li>Python</li><li>GitHub Actions</li></ul>
+      </article>
 
-    <article class="work card">
-      <h3>Firewall false positives, fixed without losing protection</h3>
-      <dl>
-        <dt>Problem</dt><dd>The web application firewall was blocking legitimate requests.</dd>
-        <dt>What I did</dt><dd>Traced each false positive to the rule behind it and added narrow exclusions instead of switching rules off. Built a weekly report of blocked traffic for ops leadership.</dd>
-        <dt>Result</dt><dd>Legitimate requests get through, SQL-injection protection stays on, and leadership sees what the firewall blocked each week.</dd>
-      </dl>
-      <ul class="tags"><li>WAF</li><li>Security</li><li>Reporting</li></ul>
-    </article>
+      <article class="work case card">
+        <h3>Alert noise, cut with data</h3>
+        <p class="headline">One alert cut from 30 fires to 8, another from 20 to none.</p>
+        <dl>
+          <dt>Context</dt><dd>Two production alerts fired often enough to teach people to ignore them: one 31 times in four days, the other 20 times in a week.</dd>
+          <dt>Approach</dt><dd>Set thresholds from real P95 and P99 data instead of guesses; most of the second alert's traffic turned out to be end-to-end test runs. Brought a production setting that had been changed by hand back under source control. Earlier in the year, fixed a background-job scheduler that was polling the database far too often.</dd>
+          <dt>Result</dt><dd>Replayed against the same history, the new thresholds would have fired 8 times instead of 30, and not at all instead of 20.</dd>
+        </dl>
+        <p class="case-role"><b>Role</b>Owned the analysis and the change</p>
+        <ul class="tags"><li>Azure Monitor</li><li>Application Insights</li><li>KQL</li><li>Bicep</li></ul>
+      </article>
 
-    <article class="work card">
-      <h3>AI SRE agents for incident and firewall triage</h3>
-      <dl>
-        <dt>Problem</dt><dd>First-pass triage of PagerDuty incidents and firewall blocks took on-call time.</dd>
-        <dt>What I did</dt><dd>Built AI agents that triage incidents and firewall blocks, running in both production and non-production.</dd>
-        <dt>Result</dt><dd>On-call engineers start from a first-pass triage instead of a raw alert.</dd>
-      </dl>
-      <ul class="tags"><li>AI agents</li><li>PagerDuty</li><li>SRE</li></ul>
-    </article>
-
-    <article class="work card">
-      <h3>Self-service tenant provisioning</h3>
-      <dl>
-        <dt>Problem</dt><dd>Setting up a new customer tenant was manual work for the ops team.</dd>
-        <dt>What I did</dt><dd>Wrote idempotent Azure Automation runbooks in PowerShell, with least-privilege access and a dry-run mode, released through Octopus Deploy config-as-code.</dd>
-        <dt>Result</dt><dd>Provisioning is safe to re-run, can be previewed before it changes anything, and ships like any other code.</dd>
-      </dl>
-      <ul class="tags"><li>PowerShell</li><li>Azure Automation</li><li>Octopus Deploy</li></ul>
-    </article>
-
-    <article class="work card">
-      <h3>Quieter alerts, lighter database load</h3>
-      <dl>
-        <dt>Problem</dt><dd>A background job scheduler was raising noisy alerts and putting avoidable load on the database.</dd>
-        <dt>What I did</dt><dd>Tuned the scheduler and the alerts built on top of it.</dd>
-        <dt>Result</dt><dd>Fewer alerts that need no action, and less load on the database.</dd>
-      </dl>
-      <ul class="tags"><li>Alerting</li><li>Performance</li></ul>
-    </article>
-
-    <article class="work card">
-      <h3>Internal Python toolkit for ops and the SDLC</h3>
-      <dl>
-        <dt>Problem</dt><dd>Release management, reporting and access reviews were repetitive manual work.</dd>
-        <dt>What I did</dt><dd>Built and maintain a Python toolkit that automates them, over 25 merged pull requests.</dd>
-        <dt>Result</dt><dd>Those jobs run from one shared, reviewed codebase.</dd>
-      </dl>
-      <ul class="tags"><li>Python</li><li>Release management</li><li>Access reviews</li></ul>
-    </article>
+      <div class="also card">
+        <h3>Also in 2026</h3>
+        <ul class="plain">
+          <li><b>Private network for developer cloud PCs.</b> Private endpoints and NAT egress replaced per-developer firewall rules and the VPN, for about $8 a month. It is now the team's reference pattern for new workloads.</li>
+          <li><b>Tenant provisioning and offboarding.</b> Idempotent Azure Automation runbooks with least-privilege identities, dry runs, fail-fast config checks and offboarding that quarantines first, released as Octopus config-as-code.</li>
+          <li><b>Moving a production API to Container Apps (in progress).</b> The platform side across five environments, with infrastructure deploys that can never roll back a running release. Along the way, fixed a CI outage caused by a missing Key Vault role.</li>
+          <li><b>Reporting and compliance automation.</b> Weekly cloud-cost and firewall reports to Teams, an app-store review watch, and read-only, fail-closed evidence collectors for quarterly access reviews.</li>
+          <li><b>AI skills for the delivery process.</b> A shared library for change tickets, pre-release checks and post-mortems, including an observability gate that blocks a pull request when the spec defines no alerts.</li>
+          <li><b>Pipelines without stored keys.</b> Terraform and GitHub Actions with OIDC for an AWS Lambda container service and an Azure App Service API.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section id="projects" aria-labelledby="h-projects">
-    <h2 id="h-projects">Side projects</h2>
-    <p class="why">Built on my own time.</p>
+    <h2 id="h-projects">Outside work</h2>
+    <p class="why">Volunteering and side projects, on my own time.</p>
     <div class="projects">
       <article class="proj card">
-        <h3>BJJ training app</h3>
-        <p>An offline-first web app for logging classes and drilling technique, with spaced-repetition flashcards generated from my own game-plan flowcharts. No framework, no build step.</p>
-        <p class="meta"><a href="https://dirtbikejunkie.github.io/bjjstrength/"><span class="noprint">Open the app</span><span class="print-inline">swahidi.dev/bjj</span></a><span class="noprint"> · PWA on GitHub Pages</span></p>
+        <h3>Nonprofit platform</h3>
+        <p>Took over a nonprofit's undocumented .NET app on Azure. Documented its build and deploy pipeline, set up single sign-on from its Google Workspace to Entra ID, put database access behind three Entra groups, and planned its move to GitHub.</p>
+        <p class="meta">Volunteer · Azure · Entra ID · Azure DevOps</p>
       </article>
       <article class="proj card">
-        <h3>Discord bots</h3>
-        <p>Four bots: air-quality and climate maps, a football digest, a tech-opportunities digest and news headlines. They run on GitHub Actions schedules; three use only the Python standard library.</p>
+        <h3>AirBot</h3>
+        <p>Turns NASA satellite aerosol data into animated smoke maps, alongside air-quality forecasts and a global extreme-weather digest. Its schedule copes with GitHub's late-running cron jobs, with tests to prove it.</p>
         <p class="meta">Python · GitHub Actions · private repo</p>
       </article>
-      <article class="proj card">
+      <article class="proj card noprint">
+        <h3>Discord bots</h3>
+        <p>News, women's football and IT-training digests, plus a World Cup bot that posted live scores through the 2026 tournament. Three use only the Python standard library.</p>
+        <p class="meta">Python · GitHub Actions · private repo</p>
+      </article>
+      <article class="proj card noprint">
         <h3>Deal alerts</h3>
-        <p>Scrapers for game and PC hardware deals that post to Discord on a schedule. The test suite runs fully offline: every network call is stubbed.</p>
+        <p>Scrapers for game and PC hardware deals that track new listings and price drops and post to Discord on a schedule. The test suite runs fully offline.</p>
         <p class="meta">Python · pytest · private repo</p>
+      </article>
+      <article class="proj card">
+        <h3>BJJ training app</h3>
+        <p>An installable, offline companion for a beginner: flashcards built from my own game plan, and a training journal. No framework, no build step.</p>
+        <p class="meta"><a href="https://dirtbikejunkie.github.io/bjjstrength/"><span class="noprint">Open the app</span><span class="print-inline">swahidi.dev/bjj</span></a><span class="noprint"> · PWA on GitHub Pages</span></p>
       </article>
     </div>
   </section>
@@ -414,19 +446,26 @@ footer p{margin:0 0 4px}
   <section id="how" aria-labelledby="h-how">
     <h2 id="h-how">How I work</h2>
     <ul class="how plain">
-      <li><b>Pull requests a reviewer can trust.</b>Each one says what the what-if preview should show, the order to deploy in, and what I did not test.</li>
-      <li><b>Every change gets human review.</b>Including the ones an AI agent drafted.</li>
-      <li><b>AI as a tool, and as something I build.</b>I work with AI coding agents (Claude Code, Cline), and I build AI agents that do first-pass triage for ops teams.</li>
+      <li><b>Pull requests a reviewer can trust.</b>Each one says what the preview should show, the order to deploy in, and what I did not test.</li>
+      <li><b>Guardrails before autonomy.</b>Least privilege, dry runs, staged rollouts with a way back, and a person paged on time, whether the change is mine or an agent's.</li>
+      <li><b>AI as a tool, with checks.</b>I direct AI coding agents (Claude Code, Cline) with written standards and hooks that enforce them, and I verify what they produce before it ships. Shared code goes through pull requests.</li>
     </ul>
   </section>
 
   <section id="timeline" aria-labelledby="h-timeline">
     <h2 id="h-timeline">Timeline</h2>
     <ol class="timeline plain">
-      <li><b>2023</b><span>Terraform and Octopus Deploy, plus application work.</span></li>
-      <li><b>2024</b><span>Built a Chrome extension.</span></li>
-      <li><b>2025</b><span>Alerting and on-call, and moving services to containers.</span></li>
-      <li><b>2026</b><span>An Azure landing zone, AI SRE agents, and internal ops tooling.</span></li>
+      <li><b>2023</b><div class="tl">Terraform and Octopus Deploy, plus application work.</div></li>
+      <li><b>2024</b><div class="tl">Built a Chrome extension.</div></li>
+      <li><b>2025</b><div class="tl">Alerting and on-call, and moving services to containers.</div></li>
+      <li class="has-quarters"><b>2026</b><div class="tl">
+        <ol class="quarters plain">
+          <li><i>Q1</i><span>Pipelines without stored keys, an observability gate in the delivery process, and a database-load fix for the job scheduler.</span></li>
+          <li><i>Q2</i><span>Weekly cloud-cost reporting, tenant provisioning and offboarding runbooks, and volunteer platform work for a nonprofit.</span></li>
+          <li><i>Q3</i><span>Access-review and device-inventory evidence tooling; on my own time, AirBot and a World Cup bot.</span></li>
+          <li><i>Q4</i><span>Alert re-baselining, governed AI incident triage in production, firewall fixes with a leadership report, a private network for developer cloud PCs, and Container Apps platform work.</span></li>
+        </ol>
+      </div></li>
     </ol>
   </section>
 
