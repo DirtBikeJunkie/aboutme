@@ -14,6 +14,7 @@ The content comes from a review of every commit and pull request GitHub could fi
 - `fonts/`: self-hosted pixel fonts, latin subset from Google Fonts: `press-start-2p-400.woff2` and `vt323-400.woff2`, plus their licences (`OFL-PressStart2P.txt`, `OFL-VT323.txt`). The OFL requires the licence to travel with the font files, so keep them together.
 - `icons/icon.svg`: the favicon, a 16×16 pixel-art "SW" monogram.
 - `CNAME`: the custom domain for GitHub Pages (see "Domain"). Don't delete it.
+- `bjj/index.html`: a short link. `swahidi.dev/bjj` forwards to the BJJ app (see "Domain").
 - `.banlist` (**local only, git-ignored, never commit it**): the patterns that must never appear in the published files. See "Content rules".
 - `HANDOFF.md`: this file.
 
@@ -117,6 +118,7 @@ The site lives at **https://swahidi.dev/**. The old `https://dirtbikejunkie.gith
 - **HTTPS**: GitHub issues and renews the certificate (Let's Encrypt). "Enforce HTTPS" is on. `.dev` only works over HTTPS, so if the certificate ever fails the site is unreachable rather than insecure.
 - **Domain verification**: recommended so nobody else can claim the domain for their own Pages site. Add the domain under github.com → Settings → Pages, and put the TXT record GitHub shows (`_github-pages-challenge-DirtBikeJunkie`) in Cloudflare DNS.
 - `bjjstrength` is unaffected: it stays at `dirtbikejunkie.github.io/bjjstrength/` (there is no user-site repo, so a project's custom domain doesn't move other projects).
+- **Short links**: `swahidi.dev/bjj` is a tiny redirect page (`bjj/index.html`: meta refresh plus `location.replace`, keeping any `#hash`) that forwards to the BJJ app. To add another, copy that folder and change the URL. **Never move bjjstrength itself onto swahidi.dev** (a custom domain on it, or turning this repo into the `DirtBikeJunkie.github.io` user site so projects appear at `swahidi.dev/<repo>/`): either changes its origin, and the app keeps all of the owner's data in `localStorage`, which is tied to the origin and has no backup. The data would be stranded at the old address.
 
 ## Deploy
 
