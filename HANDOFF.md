@@ -4,7 +4,7 @@
 
 A one-page portfolio site (`index.html`) for Shariq Wahidi, Cloud Platform & SRE Engineer on Azure. It is written for **hiring managers**: strengths, skill levels with evidence, selected work, and side projects. Printing it gives a two-page résumé.
 
-It is built the way `bjjstrength` is (same owner, sibling folder): one hand-written HTML file, no framework, no build step, served by GitHub Pages at `https://dirtbikejunkie.github.io/aboutme/`. It is styled as a retro 8-bit screen: pixel fonts, a dark navy palette with arcade accents, notched pixel boxes and faint scanlines.
+It is built the way `bjjstrength` is (same owner, sibling folder): one hand-written HTML file, no framework, no build step, served by GitHub Pages at **https://swahidi.dev/** (see "Domain"). It is styled as a retro 8-bit screen: pixel fonts, a dark navy palette with arcade accents, notched pixel boxes and faint scanlines.
 
 The content comes from a review of every commit and pull request GitHub could find for the account, personal and employer repositories alike (see "Refreshing the numbers").
 
@@ -13,6 +13,7 @@ The content comes from a review of every commit and pull request GitHub could fi
 - `index.html`: the entire site (HTML and inline CSS, no JavaScript), about 440 lines.
 - `fonts/`: self-hosted pixel fonts, latin subset from Google Fonts: `press-start-2p-400.woff2` and `vt323-400.woff2`, plus their licences (`OFL-PressStart2P.txt`, `OFL-VT323.txt`). The OFL requires the licence to travel with the font files, so keep them together.
 - `icons/icon.svg`: the favicon, a 16×16 pixel-art "SW" monogram.
+- `CNAME`: the custom domain for GitHub Pages (see "Domain"). Don't delete it.
 - `.banlist` (**local only, git-ignored, never commit it**): the patterns that must never appear in the published files. See "Content rules".
 - `HANDOFF.md`: this file.
 
@@ -98,6 +99,25 @@ gh api repos/<owner>/<repo>/languages
 
 Figures as of December 2026: 251 commits (2023: 23, 2024: 6, 2025: 4, 2026: 218), 13 repositories, 88 PRs of which 83 merged, first commit 2023. The 13 counts repositories with indexed commits; adding repositories that only have PRs gives 14. The page uses the conservative 13.
 
+## Domain
+
+The site lives at **https://swahidi.dev/**. The old `https://dirtbikejunkie.github.io/aboutme/` redirects there automatically.
+
+- **Registrar and DNS: Cloudflare** (owner's account). `.dev` renews yearly at Cloudflare's at-cost price; keep auto-renew on.
+- **Records** (all must be **DNS only / grey cloud**: a proxied, orange-cloud record stops GitHub issuing or renewing the HTTPS certificate):
+
+  | Type | Name | Value |
+  |---|---|---|
+  | A | `swahidi.dev` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+  | AAAA | `swahidi.dev` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+  | CNAME | `www` | `dirtbikejunkie.github.io` |
+
+  Quick check: `dig +short A swahidi.dev @1.1.1.1` must return the four GitHub addresses above. Cloudflare addresses there mean a record got proxied.
+- **`CNAME` file** in the repo root (contents: `swahidi.dev`). GitHub created it when the custom domain was set. **Don't delete it**: without it the custom domain stops working.
+- **HTTPS**: GitHub issues and renews the certificate (Let's Encrypt). "Enforce HTTPS" is on. `.dev` only works over HTTPS, so if the certificate ever fails the site is unreachable rather than insecure.
+- **Domain verification**: recommended so nobody else can claim the domain for their own Pages site. Add the domain under github.com → Settings → Pages, and put the TXT record GitHub shows (`_github-pages-challenge-DirtBikeJunkie`) in Cloudflare DNS.
+- `bjjstrength` is unaffected: it stays at `dirtbikejunkie.github.io/bjjstrength/` (there is no user-site repo, so a project's custom domain doesn't move other projects).
+
 ## Deploy
 
 GitHub Pages serves `main` from the repository root.
@@ -105,7 +125,7 @@ GitHub Pages serves `main` from the repository root.
 1. Run the ban-list check (above). It must print `clean`.
 2. Commit to `main` and push. No branch, no cache bump.
 3. Wait for the Pages build: `gh api repos/DirtBikeJunkie/aboutme/pages/builds/latest --jq '.status,.commit'`.
-4. Check it's live: `curl -sI https://dirtbikejunkie.github.io/aboutme/` returns 200, and `curl -sI https://dirtbikejunkie.github.io/aboutme/fonts/barlow-400.woff2` returns 200.
+4. Check it's live: `curl -sI https://swahidi.dev/` returns 200, `curl -sI https://swahidi.dev/fonts/vt323-400.woff2` returns 200, and `curl -s https://swahidi.dev/ | diff -q - index.html` reports no difference.
 
 ## Previewing locally
 
@@ -127,10 +147,11 @@ The owner reviews on their phone, so screenshots are taken with headless WebKit 
 
 - December 2026: created from an assessment of the account's GitHub activity (commits, PRs and languages across 13 repositories, 2023 to 2026). The design was carried over from bjjstrength, with a top nav instead of a bottom tab bar and a print stylesheet so it doubles as a résumé.
 - December 2026, same day: restyled as a retro 8-bit site at the owner's request (Press Start 2P + VT323, dark navy palette, pixel boxes, HP-bar meters, scanlines, pixel-art favicon). Content unchanged except the "As of" line, which now also says the figures are from GitHub.
+- December 2026: moved to the custom domain `swahidi.dev` (Cloudflare Registrar and DNS, GitHub Pages HTTPS). The profile README at `DirtBikeJunkie/DirtBikeJunkie` links here.
 
 ## Suggested next steps
 
 1. Optional: LinkedIn and/or a personal email in the hero (ask the owner first; never the work email).
-2. Optional: a custom domain (add a `CNAME` file and the DNS record, then update the canonical and `og:url` tags).
+2. Optional: email forwarding (Cloudflare Email Routing, e.g. `hi@swahidi.dev` to a personal inbox), which would give the hero a contact link without publishing a personal address.
 3. Yearly (or before a job search): refresh the numbers, the timeline and the "As of" line using the commands above.
-4. Optional: a profile README at `DirtBikeJunkie/DirtBikeJunkie` (name, title, three bullets, a link here), under the same content rules.
+4. If the profile README (`code/src/DirtBikeJunkie/README.md`, repo `DirtBikeJunkie/DirtBikeJunkie`) changes, it follows the same content rules and ban-list check.
