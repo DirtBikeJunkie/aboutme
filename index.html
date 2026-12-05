@@ -322,8 +322,8 @@ footer p{margin:0 0 4px}
         <p>I design it, run it in production, and review other people's work in it.</p>
       </div>
       <ul class="skills plain">
-        <li><b>Azure infrastructure as code<small>Bicep</small></b><span>Landing-zone workloads: a private network for developer cloud PCs, a Container Apps platform across five environments, and AI-agent configuration kept as code.</span></li>
-        <li><b>SRE and observability<small>Alerting, PagerDuty, Application Insights, Raygun, KQL</small></b><span>Alert thresholds set from P95 data, governed AI incident triage, and tested log queries for responders.</span></li>
+        <li><b>Azure infrastructure as code<small>Bicep</small></b><span>Landing-zone workloads: a private network for developer cloud PCs, a container platform across every environment, and AI-agent configuration kept as code.</span></li>
+        <li><b>SRE and observability<small>Alerting, PagerDuty, Application Insights, Raygun, KQL</small></b><span>Alert thresholds set from real system behaviour, AI-assisted incident triage with a person always in the loop, and tested log queries for responders.</span></li>
         <li><b>Web application firewall tuning</b><span>Log-backed exclusions scoped to one field and one rule, and a weekly block report for ops leadership.</span></li>
         <li><b>Technical writing</b><span>Pull requests that state the expected result, the deploy order and what was not tested, plus runbooks, cutover guides and handoff documents.</span></li>
       </ul>
@@ -358,54 +358,54 @@ footer p{margin:0 0 4px}
 
   <section id="work" aria-labelledby="h-work">
     <h2 id="h-work">Selected work</h2>
-    <p class="why">2026, in my current role at a B2B SaaS company. Described without naming the company, its customers or its systems.</p>
+    <p class="why">Highlights from 2026 in my current role at a B2B SaaS company. Described without naming the company, its customers or its systems.</p>
 
     <div class="works">
       <article class="work case card">
-        <h3>Governed AI incident triage</h3>
-        <p class="headline">First real incident triaged in 53 seconds, and a human is always paged at five minutes.</p>
+        <h3>Safe AI in incident response</h3>
+        <p class="headline">Brought AI into on-call safely: a faster first response, with a person always in the loop.</p>
         <dl>
-          <dt>Context</dt><dd>An AI SRE agent had been connected to on-call with no rules for how to behave, and a pilot on a sister product had found its fully autonomous mode unsafe.</dd>
-          <dt>Approach</dt><dd>Redesigned it as "agent first, human always": the agent never acknowledges an incident, posts one redacted triage note, and an escalation policy pages a person at five minutes whatever the agent does. Gave it its own least-privilege identity and read-only tools, moved its whole setup into Bicep with secrets from Key Vault, and rolled it out in stages with snapshots, rollback scripts and about 400 test assertions.</dd>
-          <dt>Result</dt><dd>Live in production since November 2026, then extended to non-production and to firewall-block triage, with a tested library of log queries for responders.</dd>
+          <dt>Challenge</dt><dd>An AI agent had been connected to the on-call process without clear limits, and experience elsewhere had shown that letting it act on its own was risky.</dd>
+          <dt>What I did</dt><dd>Set the rules for how it works: the AI investigates and writes up what it finds, but never takes over an incident, and a person is always paged within minutes. Gave it only the access it needs, kept its whole setup in version control, and rolled it out in stages with a tested way back.</dd>
+          <dt>Impact</dt><dd>Responders start from a ready-made summary instead of a raw alert, so the team gets the speed of AI without giving up control. It is now in production and covers security alerts too.</dd>
         </dl>
         <p class="case-role"><b>Role</b>Designed and led the rollout</p>
-        <ul class="tags"><li>Azure SRE Agent</li><li>Bicep</li><li>PowerShell</li><li>PagerDuty</li><li>KQL</li><li>Key Vault</li></ul>
+        <ul class="tags"><li>AI operations</li><li>Incident response</li><li>Azure</li><li>Infrastructure as code</li><li>PagerDuty</li></ul>
       </article>
 
       <article class="work case card">
-        <h3>Firewall false positives, fixed without switching rules off</h3>
-        <p class="headline">Customers and a partner integration unblocked, with every other field still inspected.</p>
+        <h3>A firewall that protects without blocking customers</h3>
+        <p class="headline">Stopped the firewall from blocking real customers and a key partner, without switching protections off.</p>
         <dl>
-          <dt>Context</dt><dd>The managed web application firewall was blocking ordinary customer text (about 290 saves across more than ten customers) and a partner integration (about 5,900 webhook deliveries in 30 days). Patching one rule at a time wasn't keeping up, and the platform caps how many exclusions a policy can hold.</dd>
-          <dt>Approach</dt><dd>Mined the firewall logs and added exclusions scoped to one field and one rule. Built a safe list for free-text fields so everything else is still inspected, documented the controls that still protect the partner webhook, and added an alert on real-user blocks that the AI triage picks up.</dd>
-          <dt>Result</dt><dd>Fixes deployed to production, plus a weekly, counts-only block report for ops leadership with no customer data in it.</dd>
+          <dt>Challenge</dt><dd>The web application firewall was rejecting ordinary customer activity and a partner integration, and fixing it one rule at a time wasn't keeping up.</dd>
+          <dt>What I did</dt><dd>Used the firewall's own logs to find exactly what was being blocked and why, then made narrow, targeted exceptions instead of turning rules off. Documented the safeguards that still apply, and set up an alert for any future blocks of real users.</dd>
+          <dt>Impact</dt><dd>Customers and the partner integration work normally again, security coverage stays in place, and leadership gets a weekly summary of what the firewall stops, with no customer data in it.</dd>
         </dl>
-        <p class="case-role"><b>Role</b>Led it, from log analysis to the leadership report</p>
-        <ul class="tags"><li>Azure Front Door WAF</li><li>Bicep</li><li>KQL</li><li>Python</li><li>GitHub Actions</li></ul>
+        <p class="case-role"><b>Role</b>Led it end to end, from investigation to the leadership report</p>
+        <ul class="tags"><li>Application security</li><li>Azure Front Door</li><li>Log analysis</li><li>Reporting</li></ul>
       </article>
 
       <article class="work case card">
-        <h3>Alert noise, cut with data</h3>
-        <p class="headline">One alert cut from 30 fires to 8, another from 20 to none.</p>
+        <h3>Alerts people trust</h3>
+        <p class="headline">Cut alert noise so on-call engineers respond to real problems, not false alarms.</p>
         <dl>
-          <dt>Context</dt><dd>Two production alerts fired often enough to teach people to ignore them: one 31 times in four days, the other 20 times in a week.</dd>
-          <dt>Approach</dt><dd>Set thresholds from real P95 and P99 data instead of guesses; most of the second alert's traffic turned out to be end-to-end test runs. Brought a production setting that had been changed by hand back under source control. Earlier in the year, fixed a background-job scheduler that was polling the database far too often.</dd>
-          <dt>Result</dt><dd>Replayed against the same history, the new thresholds would have fired 8 times instead of 30, and not at all instead of 20.</dd>
+          <dt>Challenge</dt><dd>Some production alerts fired so often that people had started to tune them out, which is how real incidents get missed.</dd>
+          <dt>What I did</dt><dd>Reset alert thresholds based on how the system actually behaves, separated out noise from automated test traffic, and brought settings that had drifted back under version control. Also fixed a background process that was putting unnecessary load on the database.</dd>
+          <dt>Impact</dt><dd>Far fewer false alarms, so the alerts that remain are worth acting on.</dd>
         </dl>
         <p class="case-role"><b>Role</b>Owned the analysis and the change</p>
-        <ul class="tags"><li>Azure Monitor</li><li>Application Insights</li><li>KQL</li><li>Bicep</li></ul>
+        <ul class="tags"><li>Observability</li><li>Azure Monitor</li><li>Reliability</li></ul>
       </article>
 
       <div class="also card">
         <h3>Also in 2026</h3>
         <ul class="plain">
-          <li><b>Private network for developer cloud PCs.</b> Private endpoints and NAT egress replaced per-developer firewall rules and the VPN, for about $8 a month. It is now the team's reference pattern for new workloads.</li>
-          <li><b>Tenant provisioning and offboarding.</b> Idempotent Azure Automation runbooks with least-privilege identities, dry runs, fail-fast config checks and offboarding that quarantines first, released as Octopus config-as-code.</li>
-          <li><b>Moving a production API to Container Apps (in progress).</b> The platform side across five environments, with infrastructure deploys that can never roll back a running release. Along the way, fixed a CI outage caused by a missing Key Vault role.</li>
-          <li><b>Reporting and compliance automation.</b> Weekly cloud-cost and firewall reports to Teams, an app-store review watch, and read-only, fail-closed evidence collectors for quarterly access reviews.</li>
-          <li><b>AI skills for the delivery process.</b> A shared library for change tickets, pre-release checks and post-mortems, including an observability gate that blocks a pull request when the spec defines no alerts.</li>
-          <li><b>Pipelines without stored keys.</b> Terraform and GitHub Actions with OIDC for an AWS Lambda container service and an Azure App Service API.</li>
+          <li><b>Secure access for developers.</b> A private network for developers' cloud PCs that removed the need for a VPN and one-off firewall exceptions, at very low cost. It is now the team's template for new environments.</li>
+          <li><b>Customer onboarding and offboarding.</b> Automated the setup and removal of customer environments with safe defaults: a preview before anything changes, minimum access, and offboarding that can be undone.</li>
+          <li><b>Moving a core service to containers (in progress).</b> Built the platform side across every environment, so infrastructure changes can never undo an application release.</li>
+          <li><b>Reporting for leadership and compliance.</b> Automated weekly cloud-cost and security reports, and evidence collection for quarterly access reviews.</li>
+          <li><b>AI in the delivery process.</b> Shared AI tools for change approvals, release checklists and post-incident reviews, including a check that stops new features shipping without monitoring.</li>
+          <li><b>Deployments without stored passwords.</b> Pipelines for AWS and Azure that sign in with short-lived, keyless credentials instead of stored secrets.</li>
         </ul>
       </div>
     </div>
@@ -417,7 +417,7 @@ footer p{margin:0 0 4px}
     <div class="projects">
       <article class="proj card">
         <h3>Nonprofit platform</h3>
-        <p>Took over a nonprofit's undocumented .NET app on Azure. Documented its build and deploy pipeline, set up single sign-on from its Google Workspace to Entra ID, put database access behind three Entra groups, and planned its move to GitHub.</p>
+        <p>Took over a nonprofit's undocumented .NET app on Azure. Documented its build and deploy pipeline, set up single sign-on from its Google Workspace to Entra ID, moved database access to role-based Entra groups, and planned its move to GitHub.</p>
         <p class="meta">Volunteer · Azure · Entra ID · Azure DevOps</p>
       </article>
       <article class="proj card">
@@ -427,7 +427,7 @@ footer p{margin:0 0 4px}
       </article>
       <article class="proj card noprint">
         <h3>Discord bots</h3>
-        <p>News, women's football and IT-training digests, plus a World Cup bot that posted live scores through the 2026 tournament. Three use only the Python standard library.</p>
+        <p>News, women's football and IT-training digests, plus a World Cup bot that posted live scores through the 2026 tournament. Most use only the Python standard library.</p>
         <p class="meta">Python · GitHub Actions · private repo</p>
       </article>
       <article class="proj card noprint">
@@ -460,10 +460,10 @@ footer p{margin:0 0 4px}
       <li><b>2025</b><div class="tl">Alerting and on-call, and moving services to containers.</div></li>
       <li class="has-quarters"><b>2026</b><div class="tl">
         <ol class="quarters plain">
-          <li><i>Q1</i><span>Pipelines without stored keys, an observability gate in the delivery process, and a database-load fix for the job scheduler.</span></li>
-          <li><i>Q2</i><span>Weekly cloud-cost reporting, tenant provisioning and offboarding runbooks, and volunteer platform work for a nonprofit.</span></li>
-          <li><i>Q3</i><span>Access-review and device-inventory evidence tooling; on my own time, AirBot and a World Cup bot.</span></li>
-          <li><i>Q4</i><span>Alert re-baselining, governed AI incident triage in production, firewall fixes with a leadership report, a private network for developer cloud PCs, and Container Apps platform work.</span></li>
+          <li><i>Q1</i><span>Keyless deployment pipelines, a monitoring check in the delivery process, and a database performance fix.</span></li>
+          <li><i>Q2</i><span>Weekly cloud-cost reporting, customer onboarding automation, and volunteer platform work for a nonprofit.</span></li>
+          <li><i>Q3</i><span>Compliance evidence automation; on my own time, AirBot and a World Cup bot.</span></li>
+          <li><i>Q4</i><span>Alert tuning, AI-assisted incident response in production, firewall fixes with a leadership report, secure developer access, and container platform work.</span></li>
         </ol>
       </div></li>
     </ol>
