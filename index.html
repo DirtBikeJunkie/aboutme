@@ -91,6 +91,12 @@ ul.plain,ol.plain{list-style:none;margin:0;padding:0}
 .btn:hover{color:var(--bg);background:var(--gold-hi);box-shadow:0 -4px 0 0 var(--gold-hi),0 4px 0 0 var(--gold-hi),-4px 0 0 0 var(--gold-hi),4px 0 0 0 var(--gold-hi),0 10px 0 0 var(--gold-dark)}
 .btn:active{transform:translateY(6px);box-shadow:0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold),-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold)}
 .btn .tri{width:0;height:0;border:6px solid transparent;border-left:8px solid currentColor;border-right:0}
+/* Email is the primary call to action; GitHub is the outlined secondary button. */
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0}
+.btn.mail{text-transform:none}
+.btn.alt,.btn.alt:active{background:var(--surface);color:var(--cyan);box-shadow:0 -4px 0 0 var(--cyan),0 4px 0 0 var(--cyan),-4px 0 0 0 var(--cyan),4px 0 0 0 var(--cyan),0 10px 0 0 var(--drop)}
+.btn.alt:hover{background:var(--surface);color:var(--gold);box-shadow:0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold),-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),0 10px 0 0 var(--drop)}
+.btn.alt:active{transform:translateY(6px)}
 
 /* At a glance: score-style stat tiles (label above, value below), then the language list. */
 /* Four core strengths, no figures (owner's rule). 2x2: the pixel-font titles don't fit four across. */
@@ -289,8 +295,12 @@ footer p{margin:0 0 4px}
     <h1>Shariq Wahidi</h1>
     <p class="role">Cloud Platform &amp; SRE Engineer · Azure<span class="cursor" aria-hidden="true"></span></p>
     <p class="lede">I build and run Azure platforms: infrastructure as code, deployment pipelines, alerting, and the tools ops teams use every day. I write changes so a reviewer can trust them, and I use AI coding agents to ship faster without skipping review.</p>
-    <p class="noprint"><a class="btn" href="https://github.com/DirtBikeJunkie"><span class="tri" aria-hidden="true"></span>GitHub</a></p>
-    <p class="print-only contact">swahidi.dev · github.com/DirtBikeJunkie</p>
+    <!-- The address is written as character references so simple scrapers miss it (no JS on this page). -->
+    <p class="noprint cta">
+      <a class="btn mail" href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#104;&#105;&#64;&#115;&#119;&#97;&#104;&#105;&#100;&#105;&#46;&#100;&#101;&#118;"><span class="tri" aria-hidden="true"></span>&#104;&#105;&#64;&#115;&#119;&#97;&#104;&#105;&#100;&#105;&#46;&#100;&#101;&#118;</a>
+      <a class="btn alt" href="https://github.com/DirtBikeJunkie"><span class="tri" aria-hidden="true"></span>GitHub</a>
+    </p>
+    <p class="print-only contact">&#104;&#105;&#64;&#115;&#119;&#97;&#104;&#105;&#100;&#105;&#46;&#100;&#101;&#118; · swahidi.dev · github.com/DirtBikeJunkie</p>
   </header>
 
   <section id="glance" aria-labelledby="h-glance">

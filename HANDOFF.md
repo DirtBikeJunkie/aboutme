@@ -72,7 +72,7 @@ The page is public and names the owner, so employer work must not identify the e
    - Claude Code is blocked from writing a banned term into this repo in the first place.
 
    On a fresh clone, recreate `.banlist` from the owner and run `sh ../guardrails/install_git_hooks.sh` before pushing. A manual check, if ever needed: `grep -inEf .banlist index.html HANDOFF.md`.
-5. **Contact details**: GitHub only, for now. Never the work email. Add LinkedIn or a personal email only if the owner asks.
+5. **Contact details**: `hi@swahidi.dev` (the primary button, and on the printed résumé) plus GitHub. No LinkedIn (the owner's privacy choice). `hi@swahidi.dev` is a Cloudflare Email Routing address that forwards to the owner's private inbox; it is written as HTML character references so simple scrapers miss it. No other email address may appear: the pre-push check blocks any address that isn't `@swahidi.dev`. If spam gets bad, change the address in Cloudflare and here.
 
 ## Refreshing the evidence
 
@@ -103,6 +103,7 @@ The site lives at **https://swahidi.dev/**. The old `https://dirtbikejunkie.gith
 - **`CNAME` file** in the repo root (contents: `swahidi.dev`). GitHub created it when the custom domain was set. **Don't delete it**: without it the custom domain stops working.
 - **HTTPS**: GitHub issues and renews the certificate (Let's Encrypt). "Enforce HTTPS" is on. `.dev` only works over HTTPS, so if the certificate ever fails the site is unreachable rather than insecure.
 - **Domain verification**: recommended so nobody else can claim the domain for their own Pages site. Add the domain under github.com → Settings → Pages, and put the TXT record GitHub shows (`_github-pages-challenge-DirtBikeJunkie`) in Cloudflare DNS.
+- **Email**: Cloudflare Email Routing receives mail for `hi@swahidi.dev` and forwards it. Cloudflare added its own records (three MX records to `route1/2/3.mx.cloudflare.net`, an SPF `TXT` and a DKIM `TXT`); leave them in place. They don't touch the website records. Receive-only: replies go out from the destination inbox's own address.
 - `bjjstrength` is unaffected: it stays at `dirtbikejunkie.github.io/bjjstrength/` (there is no user-site repo, so a project's custom domain doesn't move other projects).
 - **Short links**: `swahidi.dev/bjj` is a tiny redirect page (`bjj/index.html`: meta refresh plus `location.replace`, keeping any `#hash`) that forwards to the BJJ app. To add another, copy that folder and change the URL. **Never move bjjstrength itself onto swahidi.dev** (a custom domain on it, or turning this repo into the `DirtBikeJunkie.github.io` user site so projects appear at `swahidi.dev/<repo>/`): either changes its origin, and the app keeps all of the owner's data in `localStorage`, which is tied to the origin and has no backup. The data would be stranded at the old address.
 
