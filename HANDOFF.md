@@ -67,13 +67,11 @@ The page is public and names the owner, so employer work must not identify the e
    **Claims stay precise** too. Wording that matches the evidence: he contributed workloads to an existing landing zone (he didn't build it); the AI agents are Microsoft's Azure SRE Agent, which he governed and rolled out (not agents he built); the provisioning work is backend automation (the API and UI were out of scope, so not "self-service"); the Container Apps move has no traffic cutover yet ("in progress"); and "How I work" describes review as it actually happens (agent output verified, shared code through pull requests) rather than claiming a second reviewer on everything. Keep internal costs off the page (for example the AI agent's monthly spend).
    **No specific figures from employer work** (the owner's choice, December 2026): describe outcomes in plain business language for hiring managers, not metrics or tool jargon. Years and quarters are fine. The exact numbers stay in the private inventory as interview talking points.
    The evidence behind every claim is in a **private** inventory outside this repo: `../aboutme-notes/2026-inventory.md` (names the employer, customers and colleagues, so never copy it in here). Update it when adding new work.
-4. **Run the ban-list check before every push.** The patterns live in the local, git-ignored `.banlist`, because the list itself names the things it bans. Publishing it would leak exactly what it protects.
+4. **The ban-list check is automatic.** The patterns live in the local, git-ignored `.banlist`, because the list itself names the things it bans; publishing it would leak exactly what it protects. The owner's local `guardrails` checks enforce it:
+   - a git pre-push hook blocks any push whose added lines, file names or commit messages match `.banlist`, blocks committing `.banlist`, and blocks pushing at all if `.banlist` is missing;
+   - Claude Code is blocked from writing a banned term into this repo in the first place.
 
-   ```bash
-   grep -inEf .banlist index.html HANDOFF.md && echo "STOP: banned term found" || echo "clean"
-   ```
-
-   It must print `clean`. If `.banlist` is missing (for example on a fresh clone), recreate it from the owner before pushing anything. Never commit it.
+   On a fresh clone, recreate `.banlist` from the owner and run `sh ../guardrails/install_git_hooks.sh` before pushing. A manual check, if ever needed: `grep -inEf .banlist index.html HANDOFF.md`.
 5. **Contact details**: GitHub only, for now. Never the work email. Add LinkedIn or a personal email only if the owner asks.
 
 ## Refreshing the numbers
@@ -127,7 +125,7 @@ The site lives at **https://swahidi.dev/**. The old `https://dirtbikejunkie.gith
 
 GitHub Pages serves `main` from the repository root.
 
-1. Run the ban-list check (above). It must print `clean`.
+1. The pre-push check runs automatically: the ban-list, plus this site's rules (pixel-font sizes in 8px steps, no figures in Selected work, no JavaScript, valid SVG icons, `CNAME` still `swahidi.dev`). It blocks the push and says what to fix.
 2. Commit to `main` and push. No branch, no cache bump.
 3. Wait for the Pages build: `gh api repos/DirtBikeJunkie/aboutme/pages/builds/latest --jq '.status,.commit'`.
 4. Check it's live: `curl -sI https://swahidi.dev/` returns 200, `curl -sI https://swahidi.dev/fonts/vt323-400.woff2` returns 200, and `curl -s https://swahidi.dev/ | diff -q - index.html` reports no difference.
