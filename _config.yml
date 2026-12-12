@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) build settings. The site itself is plain HTML; this file only keeps
+# maintainer notes out of the published site. HANDOFF.md stays in the repo, not on swahidi.dev.
+exclude:
+  - HANDOFF.md

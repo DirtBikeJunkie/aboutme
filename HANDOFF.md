@@ -13,6 +13,8 @@ The content comes from a review of every commit and pull request GitHub could fi
 - `index.html`: the entire site (HTML and inline CSS, no JavaScript), about 440 lines.
 - `fonts/`: self-hosted pixel fonts, latin subset from Google Fonts: `press-start-2p-400.woff2` and `vt323-400.woff2`, plus their licences (`OFL-PressStart2P.txt`, `OFL-VT323.txt`). The OFL requires the licence to travel with the font files, so keep them together.
 - `icons/icon.svg`: the favicon, a 16×16 pixel-art "SW" monogram.
+- `og-image.png` (1200×630 link preview for LinkedIn, Slack, email), `apple-touch-icon.png` (180×180, iOS) and `favicon.ico` (32 and 48px): generated from the site's own fonts and icon by the owner's local tooling (`../aboutme-notes/tools/render.cjs`). Re-run it if the name, title, strengths or icon change.
+- `_config.yml`: keeps `HANDOFF.md` out of the published site (it stays in the repo). The pre-push check blocks removing that.
 - `CNAME`: the custom domain for GitHub Pages (see "Domain"). Don't delete it.
 - `bjj/index.html`: a short link. `swahidi.dev/bjj` forwards to the BJJ app (see "Domain").
 - `.banlist` (**local only, git-ignored, never commit it**): the patterns that must never appear in the published files. See "Content rules".
@@ -23,13 +25,13 @@ The content comes from a review of every commit and pull request GitHub could fi
 In page order. The sticky top nav links to Skills, Work, Projects, How I work and Timeline; "SW" goes back to the top.
 
 1. **Hero**: name, title, a two-sentence summary, and a GitHub button. In print the button is replaced by a plain-text line with the site and GitHub addresses.
-2. **At a glance**: four score-style stat tiles (commits, merged pull requests, repositories, first year), an "As of December 2026, from GitHub" line, and the main languages as chips. The numbers are the ones a hiring manager can check on GitHub.
+2. **At a glance**: four core strengths (Azure platforms, Reliability, Security, AI in operations), each a pixel-font title and one plain sentence, 2×2 on desktop and one column on phones (four across in print). Then the main languages as chips. No figures; the same four strengths appear on the link-preview image.
 3. **Skills**: three cards, one per level (Advanced, Proficient, Working). Each card says what the level means in one line, then lists skills with one line of evidence each. The evidence is what makes the level believable; don't add a skill without it. In print, only the skill names show, three levels side by side.
 4. **Selected work** (2026, current job, all generic): three **case studies**, each with an outcome headline in gold, then Challenge → What I did → Impact, a Role line and tags: safe AI in incident response, a firewall that protects without blocking customers, and alerts people trust. Then an **"Also in 2026"** box with six one-paragraph items (secure developer access, customer onboarding and offboarding, moving a core service to containers marked "in progress", reporting for leadership and compliance, AI in the delivery process, deployments without stored passwords). Written for hiring managers: business outcomes in plain language, **no figures**, and claims kept to what the evidence supports (see "Content rules").
 5. **Outside work**: a volunteer card for an unnamed nonprofit's Azure platform, then AirBot, Discord bots, deal alerts and the BJJ app (linked, it's public). The bots and scrapers are private repos, described but not linked. In print, only the nonprofit, AirBot and BJJ cards show.
 6. **How I work**: reviewable pull requests; guardrails before autonomy; AI coding agents directed with written standards and hooks, with their output verified and shared code going through pull requests. Hidden in print.
 7. **Timeline**: one line each for 2023–2025, then 2026 by quarter (Q1–Q4). On phones the quarters drop below the year and use the full width; in print they sit in a 2×2 grid.
-8. **Footer**: "Figures from GitHub, December 2026." Update the month whenever the numbers are refreshed. Hidden in print, where the "As of" line carries the date and source.
+8. **Footer**: a one-line "hand-written HTML and CSS" note with the GitHub link. Hidden in print.
 
 ## Architecture notes
 
@@ -63,10 +65,8 @@ The page is public and names the owner, so employer work must not identify the e
 
    Generic product names (Azure, Bicep, Container Apps, PagerDuty, Octopus Deploy, and so on) are fine. "A B2B SaaS company" is the most specific the employer gets.
 2. **No "gaps" or "areas to improve" section.** This was decided deliberately; the audience is hiring managers.
-3. **Levels stay honest.** Every skill needs a line of evidence from real work. Don't raise a level without new evidence. Results stay qualitative unless there is a real number behind them; don't invent percentages.
-   **Claims stay precise** too. Wording that matches the evidence: he contributed workloads to an existing landing zone (he didn't build it); the AI agents are Microsoft's Azure SRE Agent, which he governed and rolled out (not agents he built); the provisioning work is backend automation (the API and UI were out of scope, so not "self-service"); the Container Apps move has no traffic cutover yet ("in progress"); and "How I work" describes review as it actually happens (agent output verified, shared code through pull requests) rather than claiming a second reviewer on everything. Keep internal costs off the page (for example the AI agent's monthly spend).
-   **No specific figures from employer work** (the owner's choice, December 2026): describe outcomes in plain business language for hiring managers, not metrics or tool jargon. Years and quarters are fine. The exact numbers stay in the private inventory as interview talking points.
-   The evidence behind every claim is in a **private** inventory outside this repo: `../aboutme-notes/2026-inventory.md` (names the employer, customers and colleagues, so never copy it in here). Update it when adding new work.
+3. **Levels and claims stay honest.** Every skill needs a line of evidence from real work; don't raise a level without new evidence. Every claim must match the evidence in the owner's **private** inventory, `../aboutme-notes/2026-inventory.md` (it names the employer, customers and colleagues, so never copy from it into this repo). Its "Wording that matches the evidence" section lists the phrasings to keep. Update the inventory when adding new work.
+   **No figures** anywhere on the page (the owner's choice, December 2026): describe outcomes in plain business language for hiring managers, not metrics or tool jargon. Years and quarters are fine. The pre-push check enforces this for At a glance and Selected work; the exact numbers stay in the private inventory as interview talking points.
 4. **The ban-list check is automatic.** The patterns live in the local, git-ignored `.banlist`, because the list itself names the things it bans; publishing it would leak exactly what it protects. The owner's local `guardrails` checks enforce it:
    - a git pre-push hook blocks any push whose added lines, file names or commit messages match `.banlist`, blocks committing `.banlist`, and blocks pushing at all if `.banlist` is missing;
    - Claude Code is blocked from writing a banned term into this repo in the first place.
@@ -74,32 +74,17 @@ The page is public and names the owner, so employer work must not identify the e
    On a fresh clone, recreate `.banlist` from the owner and run `sh ../guardrails/install_git_hooks.sh` before pushing. A manual check, if ever needed: `grep -inEf .banlist index.html HANDOFF.md`.
 5. **Contact details**: GitHub only, for now. Never the work email. Add LinkedIn or a personal email only if the owner asks.
 
-## Refreshing the numbers
+## Refreshing the evidence
 
-Run these as the account owner (`gh auth status` should show `DirtBikeJunkie`). The search API only sees what the logged-in token can see, so run them with access to the employer org, or the employer work drops out of the counts.
+The page shows no figures, but the private inventory keeps the evidence (and numbers) for interviews. Refresh it once a year, or before a job search. Run these as the account owner (`gh auth status` should show `DirtBikeJunkie`) with access to the employer org, and save the output **outside this repo**, since it names employer repos:
 
 ```bash
-# Commits (search only indexes default branches, so this is a floor; the page says "250+")
-gh search commits --author DirtBikeJunkie --limit 1000 --json repository,commit > commits.json
-jq length commits.json                                          # total commits
-jq -r '.[].commit.author.date[:4]' commits.json | sort | uniq -c # commits per year
-jq -r '.[].repository.fullName' commits.json | sort -u | wc -l   # repositories
-
-# Pull requests
-gh search prs --author DirtBikeJunkie --limit 1000 --json repository,state > prs.json
-jq length prs.json                                              # all PRs
-gh search prs --author DirtBikeJunkie --merged --limit 1000 --json repository | jq length  # merged PRs
-
-# Languages for one repo (bytes per language); repeat per repo and sum
-gh api repos/<owner>/<repo>/languages
+gh search commits --author DirtBikeJunkie --limit 1000 --json repository,commit > ../aboutme-notes/commits.json
+gh search prs --author DirtBikeJunkie --limit 1000 --json repository,state,title,body > ../aboutme-notes/prs.json
 ```
 
-- The search API has a secondary rate limit. If you get HTTP 403, wait a few minutes before the next query.
-- `commits.json` and `prs.json` contain employer repo names: keep them out of this folder (or delete them after) so they can't be committed.
-- Round down in the stat tiles ("250+", not "251") so the page stays true as the numbers drift.
-- Update the "As of" line, the footer month, and the timeline if a new year has started.
-
-Figures as of December 2026: 251 commits (2023: 23, 2024: 6, 2025: 4, 2026: 218), 13 repositories, 88 PRs of which 83 merged, first commit 2023. The 13 counts repositories with indexed commits; adding repositories that only have PRs gives 14. The page uses the conservative 13.
+- The search API has a secondary rate limit: leave a minute or two between searches.
+- Then update the inventory, and Selected work, Skills and the Timeline if the year's story has changed.
 
 ## Domain
 
@@ -136,7 +121,7 @@ GitHub Pages serves `main` from the repository root.
 python3 -m http.server 8000   # from this folder, then open http://localhost:8000/
 ```
 
-The owner reviews on their phone, so screenshots are taken with headless WebKit (Playwright, the same setup bjjstrength used), at 390px and 1280px, plus print media. Serve over HTTP, not `file://`: WebKit won't load the web fonts from `file://`, and every measurement then comes out wrong. When the layout changes, check the page for horizontal overflow, console errors and font 404s, and re-run the print pagination check.
+The owner reviews on their phone, so checks run in headless WebKit using the owner's local tooling in `../aboutme-notes/tools/` (Playwright, outside this repo): `verify.cjs` takes screenshots at 390px and 1280px, sweeps widths for overflow and simulates print pagination; `render.cjs` regenerates the preview image and icons. Serve over HTTP, not `file://`: WebKit won't load the web fonts from `file://`, and every measurement then comes out wrong. When the layout changes, check the page for horizontal overflow, console errors and font 404s, and re-run the print pagination check.
 
 ## Constraints and preferences
 
